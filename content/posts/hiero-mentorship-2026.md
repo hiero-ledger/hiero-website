@@ -31,7 +31,7 @@ Each mentorship offers an opportunity to learn in the open, collaborate directly
 If you are interested in applying as a mentee, start by reviewing the official LFX Mentorship documentation:
 
 - [LFX Mentorship Overview](https://docs.linuxfoundation.org/lfx/mentorship)
-- [LFX Mentorship Guide for Mentees](https://docs.linuxfoundation.org/lfx/mentorship/mentees)
+- [LFX Mentorship Guide for Mentees](https://mentorship.linuxfoundation.org/docs/mentees)
 
 These resources explain how to create your mentee profile, review program requirements, and apply for a mentorship program of your interest.
 

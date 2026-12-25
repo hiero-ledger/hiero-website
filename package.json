@@ -46,7 +46,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/coverage-v8": "4.1.12",
     "eslint": "^9.39.4",
-    "eslint-config-next": "16.4.4",
+    "eslint-config-next": "16.5.3",
     "fast-check": "4.11.0",
     "jsdom": "^31.3.0",
     "prettier": "^3.10.3",

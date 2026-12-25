@@ -48,7 +48,7 @@
     "eslint": "^9.39.4",
     "eslint-config-next": "16.4.4",
     "fast-check": "4.11.0",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",

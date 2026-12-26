@@ -33,7 +33,7 @@
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.16.10",
-    "@playwright/test": "^1.65.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^7.0.1",

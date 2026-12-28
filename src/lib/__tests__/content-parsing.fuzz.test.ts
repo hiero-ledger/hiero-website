@@ -1,5 +1,5 @@
 import path from "node:path";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const fsMocks = vi.hoisted(() => ({
@@ -104,8 +104,8 @@ describe("content parsing fuzz tests", () => {
   });
 
   describe("getSimplePage", () => {
-    it("handles structured markdown with frontmatter", () => {
-      fc.assert(
+    it("handles structured markdown with frontmatter", async () => {
+      await fc.assert(
         fc.property(structuredMarkdownContent, raw => {
           fsMocks.existsSync.mockImplementation(
             (p: string) => p === simpleFullPath,
@@ -130,8 +130,8 @@ describe("content parsing fuzz tests", () => {
       );
     });
 
-    it("preserves shape for valid YAML frontmatter", () => {
-      fc.assert(
+    it("preserves shape for valid YAML frontmatter", async () => {
+      await fc.assert(
         fc.property(
           fc.record({
             title: safeTomlText,
@@ -162,8 +162,8 @@ ${body}`);
   });
 
   describe("getAllPosts", () => {
-    it("handles structured markdown with TOML frontmatter", () => {
-      fc.assert(
+    it("handles structured markdown with TOML frontmatter", async () => {
+      await fc.assert(
         fc.property(structuredMarkdownContent, raw => {
           fsMocks.existsSync.mockImplementation((p: string) => p === postsDir);
           fsMocks.readdirSync.mockReturnValue([postFile]);
@@ -196,8 +196,8 @@ ${body}`);
       );
     });
 
-    it("fails safely for malformed TOML frontmatter", () => {
-      fc.assert(
+    it("fails safely for malformed TOML frontmatter", async () => {
+      await fc.assert(
         fc.property(fc.string({ unit: "binary", maxLength: 1000 }), body => {
           fsMocks.existsSync.mockImplementation((p: string) => p === postsDir);
           fsMocks.readdirSync.mockReturnValue([postFile]);
@@ -209,8 +209,8 @@ ${body}`);
       );
     });
 
-    it("gracefully handles arbitrary TOML frontmatter", () => {
-      fc.assert(
+    it("gracefully handles arbitrary TOML frontmatter", async () => {
+      await fc.assert(
         fc.property(fc.string({ unit: "binary", maxLength: 500 }), input => {
           fsMocks.existsSync.mockImplementation((p: string) => p === postsDir);
           fsMocks.readdirSync.mockReturnValue([postFile]);
@@ -238,8 +238,8 @@ ${body}`);
   });
 
   describe("getPostBySlug", () => {
-    it("preserves metadata shape for valid TOML frontmatter", () => {
-      fc.assert(
+    it("preserves metadata shape for valid TOML frontmatter", async () => {
+      await fc.assert(
         fc.property(
           fc.record({
             slug: safeSlug,
@@ -301,8 +301,8 @@ ${body}`);
       );
     });
 
-    it("returns null for malformed TOML frontmatter", () => {
-      fc.assert(
+    it("returns null for malformed TOML frontmatter", async () => {
+      await fc.assert(
         fc.property(fc.string({ unit: "binary", maxLength: 1000 }), body => {
           fsMocks.existsSync.mockImplementation((p: string) => p === postsDir);
           fsMocks.readdirSync.mockReturnValue([postFile]);
@@ -316,8 +316,8 @@ ${body}`);
   });
 
   describe("getBlogIndexMeta", () => {
-    it("handles structured content without crashing", () => {
-      fc.assert(
+    it("handles structured content without crashing", async () => {
+      await fc.assert(
         fc.property(structuredMarkdownContent, raw => {
           fsMocks.existsSync.mockImplementation(
             (p: string) => p === blogIndexFile,
@@ -340,8 +340,8 @@ ${body}`);
   });
 
   describe("slug sanitization", () => {
-    it("never produces path traversal, scheme injection, or XSS characters", () => {
-      fc.assert(
+    it("never produces path traversal, scheme injection, or XSS characters", async () => {
+      await fc.assert(
         fc.property(fc.string({ unit: "binary", maxLength: 200 }), input => {
           fsMocks.existsSync.mockImplementation((p: string) => p === postsDir);
           fsMocks.readdirSync.mockReturnValue([postFile]);
@@ -366,8 +366,8 @@ ${body}`);
   });
 
   describe("shortcode stripping", () => {
-    it("removes all Hugo shortcodes from post content", () => {
-      fc.assert(
+    it("removes all Hugo shortcodes from post content", async () => {
+      await fc.assert(
         fc.property(
           fc.record({
             tag: fc.stringMatching(/^[a-z-]{1,20}$/),
@@ -395,8 +395,8 @@ ${body}`);
   });
 
   describe("Windows line endings", () => {
-    it("parses TOML frontmatter with CRLF line endings", () => {
-      fc.assert(
+    it("parses TOML frontmatter with CRLF line endings", async () => {
+      await fc.assert(
         fc.property(
           fc.record({
             title: safeTomlText,

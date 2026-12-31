@@ -55,8 +55,8 @@ importers:
         version: 5.0.1
     devDependencies:
       '@netlify/plugin-nextjs':
-        specifier: ^5.16.10
-        version: 5.16.10
+        specifier: ^5.16.14
+        version: 5.16.14
       '@playwright/test':
         specifier: ^1.66.1
         version: 1.66.1
@@ -481,8 +481,8 @@ packages:
       '@emnapi/core': ^1.7.1 || ^2.0.0-alpha.4
       '@emnapi/runtime': ^1.7.1 || ^2.0.0-alpha.4
 
-  '@netlify/plugin-nextjs@5.16.10':
-    resolution: {integrity: sha512-PdOeYbnDjzI3k7sotYf2vkYQpqvvZEWUyCkIIuozrzsn8e+f/+uu0zQXmXb00viZ0bsw2TmCVTpP6k3Cqt+xtQ==}
+  '@netlify/plugin-nextjs@5.16.14':
+    resolution: {integrity: sha512-3qyda17OrZWr3txeKw4cS8Ph9CAoW02bjqfgXiTMW/oL8hWwdYIu7zhL3Dj/tpd68HO61R1iR2qDTu97cAbCeA==}
     engines: {node: '>=18.0.0'}
 
   '@next/env@16.5.3':
@@ -3400,7 +3400,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.3
     optional: true
 
-  '@netlify/plugin-nextjs@5.16.10': {}
+  '@netlify/plugin-nextjs@5.16.14': {}
 
   '@next/env@16.5.3': {}
 

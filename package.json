@@ -32,7 +32,7 @@
     "toml": "^5.0.1"
   },
   "devDependencies": {
-    "@netlify/plugin-nextjs": "^5.16.10",
+    "@netlify/plugin-nextjs": "^5.16.14",
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/dom": "^10.4.2",

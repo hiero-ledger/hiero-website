@@ -18,7 +18,7 @@ const repoSet = new Set(repos);
 const rateLimitHint =
   "Set GITHUB_TOKEN to raise the rate limit for local builds.";
 
-// `pnpm build` and `pnpm dev` both run this first, and fetch has no default
+// `pnpm build` runs this first, and fetch has no default
 // timeout. Without this a stalled response hangs the build rather than falling
 // through to the bundled cache — the same guard sync-community-calls uses.
 const FETCH_TIMEOUT_MS = 15_000;

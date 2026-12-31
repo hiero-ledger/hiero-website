@@ -46,7 +46,7 @@ async function autoAssignAuthor(botContext) {
   await addAssignees(botContext, [prAuthor]);
 }
 
-export default async ({ github, context }) => {
+const onPrOpen = async ({ github, context }) => {
   try {
     const botContext = buildBotContext({ github, context });
 
@@ -73,3 +73,5 @@ export default async ({ github, context }) => {
     throw error;
   }
 };
+
+export default onPrOpen;

@@ -20,7 +20,7 @@ The site uses the Next.js App Router under `src/app`.
 | `src/components` | Shared UI building blocks used across pages, organized as one folder per component with colocated tests. |
 | `src/lib/posts.ts` | Markdown parsing and content-loading helpers for blog posts and simple pages. |
 | `src/data` | Generated or static JSON used by the app. |
-| `src/scripts` | Local scripts such as `sync-repo-stats.mjs`, which runs before `pnpm dev` and `pnpm build`. |
+| `src/scripts` | Local scripts such as `sync-repo-stats.mjs`, which runs before `pnpm build`. |
 | `content/posts` | Blog post markdown files and blog landing-page metadata. |
 | `content/hacktoberfest` | Markdown-backed content for the Hacktoberfest page. |
 | `content/heroes` | Markdown-backed content for the Heroes page. |

@@ -121,7 +121,7 @@ function loadFallback(log = true) {
 async function fetchFromLfx() {
   console.log("[sync-community-calls] Fetching community calls from LFX...");
 
-  // `pnpm build` and `pnpm dev` both run this first, and fetch has no default
+  // `pnpm build` runs this first, and fetch has no default
   // timeout — without this a stalled connection hangs the build instead of
   // falling through to the bundled cache.
   const response = await fetch(apiUrl, {

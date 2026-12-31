@@ -21,7 +21,9 @@ export interface ContrastFailure {
   fontSize: number;
 }
 
-export function collectContrastFailures(rootSelector = "body"): ContrastFailure[] {
+export function collectContrastFailures(
+  rootSelector = "body",
+): ContrastFailure[] {
   // Declared inside the function on purpose: page.evaluate ships the function
   // body to the browser, so anything at module scope is not defined there.
   const aaNormal = 4.5;
@@ -32,7 +34,10 @@ export function collectContrastFailures(rootSelector = "body"): ContrastFailure[
   const parse = (value: string): Rgba | null => {
     const m = value.match(/rgba?\(([^)]+)\)/);
     if (!m) return null;
-    const parts = m[1].split(/[,\s/]+/).filter(Boolean).map(Number);
+    const parts = m[1]
+      .split(/[,\s/]+/)
+      .filter(Boolean)
+      .map(Number);
     const [r, g, b, a = 1] = parts;
     if ([r, g, b].some(Number.isNaN)) return null;
     return { r, g, b, a };
@@ -104,9 +109,10 @@ export function collectContrastFailures(rootSelector = "body"): ContrastFailure[
 
   const describe = (el: Element) => {
     const id = el.id ? `#${el.id}` : "";
-    const cls = el.className && typeof el.className === "string"
-      ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".")
-      : "";
+    const cls =
+      el.className && typeof el.className === "string"
+        ? "." + el.className.trim().split(/\s+/).slice(0, 3).join(".")
+        : "";
     return `${el.tagName.toLowerCase()}${id}${cls}`;
   };
 

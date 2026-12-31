@@ -3,24 +3,28 @@
   "version": "0.1.0",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@10.34.11",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "sync:repo-stats": "node src/scripts/sync-repo-stats.mjs",
     "sync:community-calls": "node src/scripts/sync-community-calls.mjs",
     "sync:data": "pnpm sync:repo-stats && pnpm sync:community-calls",
-    "dev": "pnpm sync:data && next dev",
+    "dev": "next dev",
     "build": "pnpm sync:data && next build",
     "start": "next start",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "coverage": "vitest run --coverage",
     "update-snap": "vitest run --update",
-    "lint": "eslint .",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json}\"",
-    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json}\""
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,mjs}\" \"e2e/**/*.ts\" \"*.{js,ts,mts,json}\"",
+    "format:check": "prettier --check \"src/**/*.{js,jsx,ts,tsx,json,css,mjs}\" \"e2e/**/*.ts\" \"*.{js,ts,mts,json}\""
   },
   "dependencies": {
     "@plausible-analytics/tracker": "^0.4.7",
-    "date-fns": "^4.4.0",
     "js-yaml": "^5.6.2",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -39,8 +43,7 @@
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",
-    "@types/js-yaml": "^4.0.9",
-    "@types/node": "^26.6.12",
+    "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "6.4.0",

@@ -16,7 +16,7 @@ import {
 
 const logger = createLogger('on-pr-update');
 
-export default async ({ github, context }) => {
+const onPrUpdate = async ({ github, context }) => {
   try {
     const botContext = buildBotContext({ github, context });
 
@@ -46,3 +46,5 @@ export default async ({ github, context }) => {
     throw error;
   }
 };
+
+export default onPrUpdate;

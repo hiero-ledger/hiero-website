@@ -1,17 +1,71 @@
+# Routine bumps arrive as a few pull requests a month instead of one per
+# package. Security updates ignore the schedule and the cooldown.
+
 version: 2
 updates:
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+    cooldown:
+      default-days: 7
+    groups:
+      # next and its lint config are released together.
+      next-major:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+        update-types:
+          - "major"
+      # A split React bump does not build.
+      react-major:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - "major"
+      # tailwindcss and its PostCSS plugin are versioned in lockstep.
+      tailwind-major:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/*"
+        update-types:
+          - "major"
+      # vitest and its coverage provider must be the same version.
+      vitest-major:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
+        update-types:
+          - "major"
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    ignore:
+      # The major tracks the Node version the site runs on, so it moves by hand.
+      - dependency-name: "@types/node"
+        update-types:
+          - "version-update:semver-major"
 
+  # One group keeps the CodeQL init and analyze actions on the same release:
+  # a newer init writes a config file an older analyze refuses to load.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    cooldown:
+      default-days: 7
     groups:
-      # init and analyze must stay on the same release: a newer init writes a
-      # config file an older analyze refuses to load.
-      codeql-action:
+      actions:
         patterns:
-          - "github/codeql-action*"
+          - "*"

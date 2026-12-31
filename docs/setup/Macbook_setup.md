@@ -11,6 +11,9 @@ brew install node
 npm install -g pnpm
 ```
 
+The site needs Node.js `24` or newer. pnpm switches itself to the version
+pinned in `package.json`.
+
 Step 2: Clone the Repository
 
 Clone your fork of the project to your local machine:
@@ -37,11 +40,11 @@ pnpm dev
 ```
 Access the site: Once the command is running, open your browser to http://localhost:3000/
 
-Both `pnpm dev` and `pnpm build` first run `pnpm sync:data`, which fetches
-repository statistics from the GitHub API. Anonymous requests are rate-limited,
-and when the limit is hit the sync quietly falls back to the JSON caches
-committed in `src/data/`. To keep the numbers fresh during repeated local
-builds, export a GitHub token first:
+`pnpm dev` serves the data committed in `src/data/`. `pnpm build` first runs
+`pnpm sync:data`, which fetches repository statistics from the GitHub API.
+Anonymous requests are rate-limited, and when the limit is hit the sync quietly
+falls back to those committed files. To keep the numbers fresh during repeated
+local builds, export a GitHub token first:
 
 ```
 # Replace the placeholder below with your own personal access token.

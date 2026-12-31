@@ -6,7 +6,8 @@
 /.github/                                       @hiero-ledger/github-maintainers @hiero-ledger/hiero-website-maintainers
 
 package.json                                    @hiero-ledger/hiero-website-maintainers
-package-lock.json                               @hiero-ledger/hiero-website-maintainers
+pnpm-lock.yaml                                  @hiero-ledger/hiero-website-maintainers
+pnpm-workspace.yaml                             @hiero-ledger/hiero-website-maintainers
 
 .remarkrc                                       @hiero-ledger/github-maintainers @hiero-ledger/hiero-website-maintainers
 

@@ -10,6 +10,11 @@ Install Git, Node.js, and pnpm.
     sudo apt install git nodejs npm -y
     sudo npm install -g pnpm
 
+The site needs Node.js `24` or newer. If your distribution's `nodejs` package
+is older, install Node.js with [nvm](https://github.com/nvm-sh/nvm) instead:
+`nvm install` inside the repository reads the version from `.nvmrc`. pnpm
+switches itself to the version pinned in `package.json`.
+
 ## Step 2: Clone the Repository
 
 Clone the repository and navigate into it:
@@ -33,11 +38,11 @@ Open your browser and visit:
 
     http://localhost:3000/
 
-Both `pnpm dev` and `pnpm build` first run `pnpm sync:data`, which fetches
-repository statistics from the GitHub API. Anonymous requests are rate-limited,
-and when the limit is hit the sync quietly falls back to the JSON caches
-committed in `src/data/`. To keep the numbers fresh during repeated local
-builds, export a GitHub token first:
+`pnpm dev` serves the data committed in `src/data/`. `pnpm build` first runs
+`pnpm sync:data`, which fetches repository statistics from the GitHub API.
+Anonymous requests are rate-limited, and when the limit is hit the sync quietly
+falls back to those committed files. To keep the numbers fresh during repeated
+local builds, export a GitHub token first:
 
     export GITHUB_TOKEN="<your personal access token>"   # replace with your own token
 

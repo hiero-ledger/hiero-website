@@ -4,12 +4,9 @@ on:
   push:
     branches:
       - main
-      - websiteRedesign
   pull_request:
     branches:
       - main
-      # Long-lived redesign branch. 
-      - websiteRedesign
   workflow_dispatch:
 
 concurrency:
@@ -18,7 +15,6 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: write
 
 jobs:
   build-and-test:
@@ -32,16 +28,18 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 24
+          node-version-file: .nvmrc
 
+      # The version comes from `packageManager` in package.json.
       - name: Setup pnpm
         uses: step-security/action-setup@63a18b8579c91d195ffdbd11e1fdf0c2b9700865 # v6.1.1
         with:
-          version: 10
           run_install: false
 
       - name: Get pnpm store directory
@@ -67,13 +65,18 @@ jobs:
       - name: Run lint check
         run: pnpm lint
 
-      - name: Run unit tests
-        run: pnpm test
+      - name: Check types
+        run: pnpm typecheck
 
+      - name: Run unit tests with coverage
+        run: pnpm coverage
+
+      # The token only raises GitHub's rate limit for the data the build reads.
       - name: Build Next.js application
         run: pnpm build
         env:
           NEXT_TELEMETRY_DISABLED: 1
+          GITHUB_TOKEN: ${{ github.token }}
 
       # Runs after the build so the browser tests exercise the production CSS,
       # and so `pnpm start` finds .next already in place.

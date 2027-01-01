@@ -22,11 +22,19 @@ export default defineConfig({
     // e2e/ is Playwright's; it imports @playwright/test, which Vitest cannot
     // run. `.next` is excluded too because `output: "standalone"` copies the
     // specs into the traced bundle, where they would be picked up again.
-    exclude: [
-      "**/node_modules/**",
-      "**/dist/**",
-      "**/e2e/**",
-      "**/.next/**",
-    ],
+    exclude: ["**/node_modules/**", "**/dist/**", "**/e2e/**", "**/.next/**"],
+    // Every source file counts, tested or not. The thresholds are the measured
+    // floor: raise them when coverage rises, so it cannot quietly fall back.
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx,mjs}"],
+      exclude: ["**/__tests__/**", "**/*.d.ts"],
+      thresholds: {
+        statements: 67,
+        branches: 65,
+        functions: 78,
+        lines: 68,
+      },
+    },
   },
 });

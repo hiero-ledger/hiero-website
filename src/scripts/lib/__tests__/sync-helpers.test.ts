@@ -1,10 +1,15 @@
-import { describe, expect, it } from "vitest";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  formatJsonForFile,
   isRecord,
   toCount,
   toHttpUrl,
   toId,
   toText,
+  writeJsonIfChanged,
 } from "../sync-helpers.mjs";
 
 /**
@@ -109,5 +114,78 @@ describe("isRecord", () => {
     expect(isRecord([])).toBe(false);
     expect(isRecord(null)).toBe(false);
     expect(isRecord("x")).toBe(false);
+  });
+});
+
+/**
+ * The write at the end of every sync. `pnpm build` runs the sync, so a write
+ * that is not byte-stable shows up as a changed data file after every build.
+ */
+describe("formatJsonForFile", () => {
+  it("reproduces a committed data file byte for byte", async () => {
+    const file = "src/data/tracked_repositories.json";
+    const committed = await readFile(file, "utf8");
+
+    expect(await formatJsonForFile(JSON.parse(committed), file, "[test]")).toBe(
+      committed,
+    );
+  });
+});
+
+describe("writeJsonIfChanged", () => {
+  let directory: string;
+
+  beforeEach(async () => {
+    directory = await mkdtemp(join(tmpdir(), "sync-helpers-"));
+  });
+
+  afterEach(async () => {
+    await rm(directory, { recursive: true, force: true });
+  });
+
+  it("creates the file and its directory, and reports the change", async () => {
+    const file = join(directory, "nested", "stats.json");
+
+    expect(await writeJsonIfChanged({ stars: 1 }, file, "[test]")).toBe(true);
+    expect(JSON.parse(await readFile(file, "utf8"))).toEqual({ stars: 1 });
+  });
+
+  it("leaves a file alone when the content has not moved", async () => {
+    const file = join(directory, "stats.json");
+    await writeJsonIfChanged({ stars: 1 }, file, "[test]");
+    const before = await stat(file);
+
+    expect(await writeJsonIfChanged({ stars: 1 }, file, "[test]")).toBe(false);
+    expect((await stat(file)).mtimeMs).toBe(before.mtimeMs);
+  });
+
+  it("rewrites a file whose content moved", async () => {
+    const file = join(directory, "stats.json");
+    await writeFile(file, '{ "stars": 1 }\n');
+
+    expect(await writeJsonIfChanged({ stars: 2 }, file, "[test]")).toBe(true);
+    expect(JSON.parse(await readFile(file, "utf8"))).toEqual({ stars: 2 });
+  });
+
+  it("falls back to plain JSON, and says so, when Prettier fails", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    await writeFile(join(directory, ".prettierrc"), "{ not json");
+
+    expect(
+      await formatJsonForFile(
+        { stars: 1 },
+        join(directory, "x.json"),
+        "[test]",
+      ),
+    ).toBe('{\n  "stars": 1\n}\n');
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("[test] Prettier formatting failed"),
+    );
+  });
+
+  it("does not take an unreadable target for a missing one", async () => {
+    await expect(
+      writeJsonIfChanged({ stars: 1 }, directory, "[test]"),
+    ).rejects.toMatchObject({ code: "EISDIR" });
   });
 });

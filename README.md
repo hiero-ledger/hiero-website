@@ -16,8 +16,8 @@ This repository contains the source code, content, and documentation for the Hie
 
 ### Requirements
 
-- Node.js `20` or newer
-- pnpm `10` or newer
+- Node.js `24` or newer
+- pnpm `10` or newer; it switches itself to the version pinned in `package.json`
 - Git
 
 Platform-specific setup help:
@@ -58,7 +58,9 @@ the pages fall back to cached data or say that they are incomplete.
 | Command | Description |
 | --- | --- |
 | `pnpm lint` | Lint the codebase |
+| `pnpm typecheck` | Check types across the project |
 | `pnpm test` | Run unit tests |
+| `pnpm coverage` | Run unit tests and check the coverage thresholds |
 | `pnpm test:e2e` | Run browser tests (needs `pnpm build` first) |
 | `pnpm format` | Format source files |
 | `pnpm format:check` | Check formatting without changing files |

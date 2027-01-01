@@ -15,6 +15,7 @@ The current project scripts are:
 - `pnpm coverage`
 - `pnpm update-snap`
 - `pnpm lint`
+- `pnpm typecheck`
 - `pnpm format`
 - `pnpm format:check`
 
@@ -95,6 +96,7 @@ Run these before opening a pull request:
 ```bash
 pnpm format:check
 pnpm lint
+pnpm typecheck
 pnpm test
 pnpm build
 pnpm test:e2e
@@ -116,12 +118,13 @@ pnpm format:check
 
 ### `pnpm format`
 
-Runs Prettier on source files under `src/**/*.{js,jsx,ts,tsx,json}`.
+Runs Prettier on the code under `src/` (including CSS and the `.mjs`
+scripts), the browser tests in `e2e/`, and the config files in the repository
+root.
 
 Notes:
 
-- this does not automatically format Markdown docs
-- this does not rewrite files outside the configured `src/` glob
+- this does not format Markdown, workflow YAML, or `.github/scripts`
 
 ### `pnpm format:check`
 
@@ -134,7 +137,14 @@ Use this before committing source changes.
 Runs ESLint across the repo using the Next.js configuration in
 `eslint.config.js`.
 
-This catches common TypeScript, React, and App Router issues.
+This catches common TypeScript, React, and App Router issues. A warning fails
+the command, the same as an error.
+
+### `pnpm typecheck`
+
+Runs the TypeScript compiler over the whole project without writing any
+output. `pnpm build` runs the same check; this is the quick way to run it on
+its own.
 
 ### `pnpm test`
 
@@ -154,10 +164,12 @@ exist alongside the Vitest suite.
 
 ### `pnpm coverage`
 
-Runs the same Vitest suite with V8 coverage enabled.
+Runs the same Vitest suite with V8 coverage enabled, counting every file
+under `src/` whether or not a test imports it.
 
-Use this when you want a local coverage report while expanding the baseline
-test surface.
+The command fails when coverage drops below the thresholds in
+`vitest.config.mts`. They are set to what the suite measures today; raise them
+when you add tests.
 
 ### `pnpm update-snap`
 
@@ -182,10 +194,12 @@ before opening a PR.
 Runs:
 
 ```bash
-pnpm sync:data && next dev
+next dev
 ```
 
 Use this while developing to preview page changes at `http://localhost:3000`.
+It serves the data committed in `src/data`; run `pnpm sync:data` to refresh
+those files from GitHub and LFX.
 
 ## CI Expectations
 
@@ -194,15 +208,14 @@ The current `CI` workflow runs:
 1. `pnpm install --frozen-lockfile`
 2. `pnpm format:check`
 3. `pnpm lint`
-4. `pnpm test`
-5. `pnpm build`
-6. `pnpm test:e2e`
+4. `pnpm typecheck`
+5. `pnpm coverage`
+6. `pnpm build`
+7. `pnpm test:e2e`
 
 If one of these fails locally, it will likely fail in GitHub Actions too.
 
-CI runs on pull requests into `main` and into `websiteRedesign`. The second
-entry exists because the redesign branch is long-lived: PRs into it previously
-merged without any of these checks running at all.
+CI runs on pull requests into `main`.
 
 ## Content-Specific Validation Tips
 
